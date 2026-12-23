@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: python-battle
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # ОДИН процесс: игра хранит комнаты в памяти. Потоки обслуживают 50+ игроков.
+    startCommand: gunicorn -w 1 --threads 100 --timeout 120 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: PB_SECRET_KEY
+        generateValue: true
+      - key: PB_ADMIN_PASSWORD
+        sync: false

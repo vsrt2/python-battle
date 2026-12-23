@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход организатора — Python Battle</title>
+<link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><i>Py</i><span>PYTHON <b>BATTLE</b></span></div>
+  <h1>Организатор<span>.</span></h1>
+  <form class="card" method="post">
+    <input class="field" type="password" name="password" placeholder="Пароль организатора" autofocus required>
+    {% with m = get_flashed_messages() %}{% if m %}<div class="err">{{ m[0] }}</div>{% endif %}{% endwith %}
+    <button class="btn main full">Войти</button>
+  </form>
+  <p class="muted small" style="margin-top:14px"><a href="/" style="color:var(--mu)">← К игре</a></p>
+</div>
+</body>
+</html>

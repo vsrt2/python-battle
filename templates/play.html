@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0d0b16">
+<title>Python Battle</title>
+<link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <!-- ВХОД -->
+  <section id="sJoin">
+    <div class="logo"><i>Py</i><span>PYTHON <b>BATTLE</b></span></div>
+    <h1>Тест-баттл<span>.</span></h1>
+    <p class="muted">Отвечай быстрее всех, копи заряды ⚡ и бей соперников.</p>
+    <form class="card" id="joinForm" autocomplete="off">
+      <input class="field" id="name" maxlength="18" placeholder="Твоё имя" required>
+      <input class="field mono" id="pin" inputmode="numeric" maxlength="6" placeholder="PIN комнаты" value="{{ pin }}" required>
+      <div class="err" id="joinErr"></div>
+      <button class="btn main full" id="joinBtn">Войти в игру →</button>
+    </form>
+  </section>
+
+  <!-- ЛОББИ -->
+  <section id="sLobby" class="hidden">
+    <div class="logo"><i>Py</i><span>PYTHON <b>BATTLE</b></span></div>
+    <h1>Ты в игре<span>!</span></h1>
+    <p><span class="pulse"></span> &nbsp;Ждём, когда организатор начнёт баттл…</p>
+    <div class="card">
+      <h2>Правила</h2>
+      <div class="rules" id="rulesBox"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>Игроки: <span id="lobbyCount">0</span></h2>
+      <div class="chips" id="lobbyList"></div>
+    </div>
+  </section>
+
+  <!-- ИГРА -->
+  <section id="sGame" class="hidden">
+    <div class="hud">
+      <div class="hud-row">
+        <div class="score"><span id="score">0</span><small>ОЧКОВ</small></div>
+        <div class="charges" id="charges"><span>⚡</span><span>⚡</span><span>⚡</span></div>
+        <div class="place" id="place">—</div>
+      </div>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div id="qBox">
+      <div class="qmeta"><span id="qNum">1/20</span><span id="qLevel">ЛЁГКИЙ</span><span id="qCat">—</span><span id="qPts">100</span></div>
+      <div class="timer"><i id="timer"></i></div>
+      <div class="qtext" id="qText"></div>
+      <pre class="code mono hidden" id="qCode"></pre>
+      <div class="answers" id="answers"></div>
+    </div>
+
+    <div id="doneBox" class="hidden">
+      <div class="card" style="text-align:center">
+        <div style="font-size:46px">🏁</div>
+        <h2>Ты прошёл все вопросы!</h2>
+        <p class="muted">Ждём остальных. Тебя уже не могут ударить.</p>
+      </div>
+    </div>
+
+    <div class="card feed" style="margin-top:14px">
+      <h2 style="font-size:16px">⚔ Битва</h2>
+      <div id="feed"></div>
+    </div>
+    <div class="card mybits hidden" id="hitByBox">
+      <h2 style="font-size:16px">💢 Кто меня бил</h2>
+      <div id="hitBy"></div>
+    </div>
+    <div class="card board" style="margin-top:12px">
+      <h2 style="font-size:16px">🏆 Рейтинг</h2>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <!-- ИТОГИ -->
+  <section id="sFinal" class="hidden">
+    <div class="logo"><i>Py</i><span>PYTHON <b>BATTLE</b></span></div>
+    <h1>Итоги<span>.</span></h1>
+    <div class="podium" id="podium"></div>
+    <div class="card">
+      <div class="muted small" style="text-align:center">ТВОЁ МЕСТО</div>
+      <div class="bigplace" id="myPlace">—</div>
+      <div class="stats" id="myStats"></div>
+    </div>
+    <div class="card mybits" id="finalHits"></div>
+    <div class="card board" style="margin-top:12px"><h2 style="font-size:16px">🏆 Все участники</h2><div id="finalBoard"></div></div>
+    <button class="btn ghost full" onclick="leave()">Выйти</button>
+  </section>
+</div>
+
+<div class="actions hidden" id="actions">
+  <div class="in">
+    <button class="act atk" id="btnAtk">⚔ Удар <small>(−200)</small></button>
+    <button class="act def" id="btnDef">🛡 Щит</button>
+  </div>
+</div>
+
+<div class="sheet hidden" id="sheet">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Кого ударить?</h2>
+      <button class="btn ghost" onclick="closeSheet()">✕</button>
+    </div>
+    <p class="muted small">Удар отнимает до 200 очков. 🛡 — у игрока щит, ⏳ — его недавно били.</p>
+    <div id="targets"></div>
+  </div>
+</div>
+
+<div class="verdict" id="verdict"></div>
+<div class="flash" id="flash"></div>
+
+<script src="/static/socket.io.min.js"></script>
+<script src="/static/play.js?v=2"></script>
+</body>
+</html>

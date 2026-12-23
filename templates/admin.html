@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Организатор — Python Battle</title>
+<link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+<div class="admin">
+  <div class="top">
+    <div class="logo"><i>Py</i><span>PYTHON <b>BATTLE</b> · ОРГАНИЗАТОР</span></div>
+    <a class="btn ghost" href="/admin/logout" style="text-decoration:none">Выйти</a>
+  </div>
+
+  <div class="grid">
+    <div>
+      <!-- создать комнату -->
+      <div class="card" id="createBox">
+        <h2>Новая игра</h2>
+        <div class="setrow">
+          <div><label>ВОПРОСОВ НА ИГРОКА</label>
+            <select id="count"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option value="{{ total_q }}">Все ({{ total_q }})</option></select></div>
+          <div><label>СЕКУНД НА ВОПРОС</label>
+            <select id="qtime"><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option></select></div>
+        </div>
+        <button class="btn main full" id="create">＋ Создать комнату</button>
+        <p class="muted small">Вопросы у каждого свои и в своём порядке, правильный ответ стоит в случайном месте. В банке {{ total_q }} вопросов.</p>
+      </div>
+
+      <!-- комната -->
+      <div class="card pinbox hidden" id="roomBox">
+        <div class="muted small">ЗАХОДИ НА САЙТ И ВВОДИ PIN</div>
+        <div class="url" id="url"></div>
+        <div class="pin mono" id="pin">-----</div>
+        <img id="qr" alt="QR-код">
+        <div class="muted small" id="settings" style="margin-top:8px"></div>
+        <div class="ctl">
+          <button class="btn main" id="start">▶ Начать баттл</button>
+          <button class="btn red" id="finish">■ Завершить игру</button>
+          <a class="btn ghost hidden" id="csv" style="text-decoration:none">⬇ Скачать результаты (CSV)</a>
+          <button class="btn ghost" id="copy">Скопировать ссылку</button>
+          <button class="btn ghost" id="close">Закрыть комнату</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="kpis">
+        <div><b id="kPlayers">0</b><span>ИГРОКОВ</span></div>
+        <div><b id="kOnline">0</b><span>ОНЛАЙН</span></div>
+        <div><b id="kDone">0</b><span>ФИНИШ</span></div>
+        <div><b id="kStatus" style="font-size:18px;line-height:34px">—</b><span>СТАТУС</span></div>
+      </div>
+      <div class="cols">
+        <div class="card lb">
+          <h2>🏆 Рейтинг</h2>
+          <div id="board"><p class="muted">Игроки появятся здесь.</p></div>
+        </div>
+        <div class="card feed big">
+          <h2>⚔ Битва</h2>
+          <div id="feed"><p class="muted">Здесь видно, кто кого ударил.</p></div>
+        </div>
+      </div>
+      <div class="card hidden" id="resBox" style="margin-top:16px">
+        <h2>Итоги</h2>
+        <div style="overflow-x:auto"><table class="res" id="res"></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/socket.io.min.js"></script>
+<script src="/static/admin.js?v=2"></script>
+</body>
+</html>
