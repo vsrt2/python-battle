@@ -158,4 +158,4 @@ pre.code{background:#0a0912;border:1px solid var(--line);border-radius:12px;padd
 table.res{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
 table.res th,table.res td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 table.res th{color:var(--mu);font-size:11px;letter-spacing:1px}
-a.btn{color:var(--tx)}a.btn.main{color:#111}
+a.btn{color:var(--tx);text-decoration:none}a.btn.main{color:#111}

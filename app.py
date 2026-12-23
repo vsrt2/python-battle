@@ -337,6 +337,10 @@ def export_csv(pin):
                     headers={"Content-Disposition": f"attachment; filename=python_battle_{pin}.csv"})
 
 
+import crocodile
+crocodile.register(app, socketio, base_url, admin_required)
+
+
 @app.route("/health")
 def health():
     return "ok"

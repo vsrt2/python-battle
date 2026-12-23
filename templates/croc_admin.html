@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Организатор — Кино-Крокодил</title>
+<link rel="stylesheet" href="/static/style.css?v=3">
+<link rel="stylesheet" href="/static/croc.css?v=1">
+</head>
+<body>
+<div class="admin">
+  <div class="top">
+    <div class="logo"><i>🎬</i><span>КИНО-<b>КРОКОДИЛ</b> · ОРГАНИЗАТОР</span></div>
+    <div style="display:flex;gap:8px"><a class="btn ghost" href="/admin">🐍 Python Battle</a><a class="btn ghost" href="/admin/logout">Выйти</a></div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="card" id="createBox">
+        <h2>Новая игра</h2>
+        <div class="setrow">
+          <div><label>РАУНДОВ</label><select id="rounds"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option></select></div>
+          <div><label>СЕКУНД НА РАУНД</label><select id="rtime"><option>45</option><option selected>60</option><option>90</option><option>120</option></select></div>
+        </div>
+        <div class="catrow">
+          <label><input type="checkbox" value="Фильм" checked>🎥 Фильмы</label>
+          <label><input type="checkbox" value="Сериал" checked>📺 Сериалы</label>
+          <label><input type="checkbox" value="Мультфильм" checked>🧸 Мультфильмы</label>
+        </div>
+        <button class="btn main full" id="create">＋ Создать комнату</button>
+        <p class="muted small">В банке {{ total }} названий. Объясняющие меняются по очереди автоматически.</p>
+      </div>
+
+      <div class="card pinbox hidden" id="roomBox">
+        <div class="muted small">ЗАХОДИ НА САЙТ И ВВОДИ PIN</div>
+        <div class="url" id="url"></div>
+        <div class="pin mono" id="pin">----</div>
+        <img id="qr" alt="QR-код">
+        <div class="muted small" id="settings" style="margin-top:8px"></div>
+        <div class="ctl">
+          <button class="btn main" id="start">▶ Начать</button>
+          <button class="btn ghost" id="skip">⏭ Следующий раунд</button>
+          <button class="btn ghost" id="reveal">👁 Показать слово (только мне)</button>
+          <button class="btn red" id="finish">■ Завершить игру</button>
+          <button class="btn ghost" id="copy">Скопировать ссылку</button>
+          <button class="btn ghost" id="close">Закрыть комнату</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" id="roundCard">
+        <div class="kpis" style="margin-bottom:6px">
+          <div><b id="kPlayers">0</b><span>ИГРОКОВ</span></div>
+          <div><b id="kRound">—</b><span>РАУНД</span></div>
+          <div><b id="kCat" style="font-size:18px;line-height:34px">—</b><span>КАТЕГОРИЯ</span></div>
+          <div><b id="kGuessed">0</b><span>УГАДАЛИ</span></div>
+        </div>
+        <div class="muted small" style="text-align:center">ОБЪЯСНЯЕТ</div>
+        <div class="explainer-big" id="explainer">—</div>
+        <div class="bigtimer" id="bigtimer">--</div>
+        <div class="mask mono" id="mask" style="text-align:center"></div>
+        <div class="adm-word" id="secret" style="text-align:center"></div>
+        <div class="chips" id="winners" style="justify-content:center"></div>
+        <div class="muted small" style="margin-top:12px">ВЕРСИИ ИГРОКОВ</div>
+        <div class="wrongs" id="wrongs"></div>
+      </div>
+      <div class="cols" style="margin-top:16px">
+        <div class="card lb"><h2>🏆 Рейтинг</h2><div id="board"><p class="muted">Игроки появятся здесь.</p></div></div>
+        <div class="card feed big"><h2>📜 Ход игры</h2><div id="feed"></div></div>
+      </div>
+      <div class="card hidden" id="histBox" style="margin-top:16px"><h2>🎞 Что загадывали</h2><div id="hist"></div></div>
+    </div>
+  </div>
+</div>
+<script src="/static/socket.io.min.js"></script>
+<script src="/static/croc_admin.js?v=1"></script>
+</body>
+</html>

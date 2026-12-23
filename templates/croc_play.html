@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0d0b16">
+<title>Кино-Крокодил</title>
+<link rel="stylesheet" href="/static/style.css?v=3">
+<link rel="stylesheet" href="/static/croc.css?v=1">
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <section id="sJoin">
+    <div class="logo"><i>🎬</i><span>КИНО-<b>КРОКОДИЛ</b></span></div>
+    <h1>Объясни<span>.</span><br>Угадай<span>.</span></h1>
+    <p class="muted">Один объясняет фильм, сериал или мультфильм — остальные пишут ответ. Первые трое получают очки.</p>
+    <form class="card" id="joinForm" autocomplete="off">
+      <input class="field" id="name" maxlength="18" placeholder="Твоё имя" required>
+      <input class="field mono" id="pin" inputmode="numeric" maxlength="6" placeholder="PIN комнаты" value="{{ pin }}" required>
+      <div class="err" id="joinErr"></div>
+      <button class="btn main full">Войти →</button>
+    </form>
+  </section>
+
+  <section id="sLobby" class="hidden">
+    <div class="logo"><i>🎬</i><span>КИНО-<b>КРОКОДИЛ</b></span></div>
+    <h1>Ты в игре<span>!</span></h1>
+    <p><span class="pulse"></span> &nbsp;Ждём начала…</p>
+    <div class="card rules">
+      <div>🗣 Когда твоя очередь — на экране появится название. Объясняй словами, жестами, звуками.</div>
+      <div>🚫 Нельзя называть слова из названия и говорить его по буквам.</div>
+      <div>⌨️ Остальные пишут ответ. 1-й угадавший +300, 2-й +200, 3-й +100.</div>
+      <div>🎤 Объясняющий получает +100 за каждого, кто угадал.</div>
+      <div>💡 На половине времени появится подсказка: сколько букв в словах.</div>
+    </div>
+    <div class="card" style="margin-top:12px"><h2>Игроки: <span id="lobbyCount">0</span></h2><div class="chips" id="lobbyList"></div></div>
+  </section>
+
+  <section id="sGame" class="hidden">
+    <div class="hud">
+      <div class="hud-row">
+        <div class="score"><span id="score">0</span><small>ОЧКОВ</small></div>
+        <div class="place" id="roundNo">Раунд —</div>
+        <div class="place" id="place">—</div>
+      </div>
+      <div class="timer"><i id="timer"></i></div>
+    </div>
+
+    <!-- я объясняю -->
+    <div id="explainBox" class="hidden">
+      <div class="card secret">
+        <div class="muted small">ОБЪЯСНИ ГРУППЕ · <span id="exCat"></span></div>
+        <div class="word" id="exWord"></div>
+        <div class="muted small">Не называй слова из названия!</div>
+        <button class="btn ghost full" id="skipBtn"><span>🔄 Другое слово (<span id="skips">2</span>)</span></button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2 style="font-size:16px">Что пишут игроки</h2>
+        <div id="pings" class="pings"><p class="muted small">Здесь появятся их версии — подсказывай, тепло или холодно.</p></div>
+      </div>
+    </div>
+
+    <!-- я угадываю -->
+    <div id="guessBox" class="hidden">
+      <div class="card">
+        <div class="muted small">ОБЪЯСНЯЕТ</div>
+        <div class="who" id="who">—</div>
+        <div class="catbig" id="cat">—</div>
+        <div class="mask mono hidden" id="mask"></div>
+        <form id="guessForm" autocomplete="off" class="guessrow">
+          <input class="field" id="guess" placeholder="Название…" maxlength="60" enterkeyhint="send">
+          <button class="btn main" id="guessBtn">→</button>
+        </form>
+        <div id="guessMsg" class="gmsg"></div>
+        <div class="chips" id="myTries"></div>
+      </div>
+    </div>
+
+    <!-- ответ -->
+    <div id="revealBox" class="hidden">
+      <div class="card secret">
+        <div class="muted small">ЭТО БЫЛО</div>
+        <div class="word" id="answer"></div>
+        <div id="winners" class="chips" style="justify-content:center"></div>
+        <p class="muted small" style="text-align:center">Следующий раунд через несколько секунд…</p>
+      </div>
+    </div>
+
+    <div class="card feed" style="margin-top:12px"><div id="feed"></div></div>
+    <div class="card board" style="margin-top:12px"><h2 style="font-size:16px">🏆 Рейтинг</h2><div id="board"></div></div>
+  </section>
+
+  <section id="sFinal" class="hidden">
+    <div class="logo"><i>🎬</i><span>КИНО-<b>КРОКОДИЛ</b></span></div>
+    <h1>Итоги<span>.</span></h1>
+    <div class="podium" id="podium"></div>
+    <div class="card"><div class="muted small" style="text-align:center">ТВОЁ МЕСТО</div><div class="bigplace" id="myPlace">—</div></div>
+    <div class="card board" style="margin-top:12px"><h2 style="font-size:16px">🏆 Все</h2><div id="finalBoard"></div></div>
+    <div class="card" style="margin-top:12px"><h2 style="font-size:16px">🎞 Что загадывали</h2><div id="hist"></div></div>
+    <button class="btn ghost full" onclick="leave()">Выйти</button>
+  </section>
+</div>
+<div class="flash" id="flash"></div>
+<script src="/static/socket.io.min.js"></script>
+<script src="/static/croc.js?v=1"></script>
+</body>
+</html>
