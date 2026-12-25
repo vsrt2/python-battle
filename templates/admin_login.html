@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Вход организатора — Python Battle</title>
-<link rel="stylesheet" href="/static/style.css?v=2">
+<title>Вход организатора: Кино-Крокодил</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/kino.css">{% if theme == "newyear" %}<link rel="stylesheet" href="/static/newyear.css"><script src="/static/newyear.js" defer></script>{% endif %}
 </head>
 <body>
 <div class="wrap">
-  <div class="logo"><i>Py</i><span>PYTHON <b>BATTLE</b></span></div>
-  <h1>Организатор<span>.</span></h1>
+  <div class="logo"><i>🎬</i><span>КИНО-<b>КРОКОДИЛ</b></span></div>
+  <div id="mascot"></div><h1>Организатор<span>.</span></h1>
   <form class="card" method="post">
-    <input class="field" type="password" name="password" placeholder="Пароль организатора" autofocus required>
+    <input class="field" type="password" name="password" placeholder="Пароль организатора" aria-label="Пароль организатора" autofocus required>
     {% with m = get_flashed_messages() %}{% if m %}<div class="err">{{ m[0] }}</div>{% endif %}{% endwith %}
     <button class="btn main full">Войти</button>
   </form>

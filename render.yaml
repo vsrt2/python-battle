@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: python-battle
+    name: kino-crocodile
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
@@ -9,7 +9,7 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
-      - key: PB_SECRET_KEY
+      - key: KK_SECRET_KEY
         generateValue: true
-      - key: PB_ADMIN_PASSWORD
+      - key: KK_ADMIN_PASSWORD
         sync: false

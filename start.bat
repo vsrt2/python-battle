@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Python Battle
+title Kino-Crocodile
 if not exist ".venv\Scripts\python.exe" (
     echo Creating virtual environment...
     py -3 -m venv .venv
@@ -11,7 +11,7 @@ echo Installing dependencies...
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto :install_error
 echo.
-echo Starting Python Battle...
+echo Starting Kino-Crocodile...
 ".venv\Scripts\python.exe" app.py
 if errorlevel 1 goto :run_error
 pause

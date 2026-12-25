@@ -1,75 +1,41 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Организатор — Python Battle</title>
-<link rel="stylesheet" href="/static/style.css?v=2">
-</head>
-<body>
-<div class="admin">
-  <div class="top">
-    <div class="logo"><i>Py</i><span>PYTHON <b>BATTLE</b> · ОРГАНИЗАТОР</span></div>
-    <div style="display:flex;gap:8px"><a class="btn main" href="/admin/croc" style="text-decoration:none">🎬 Кино-Крокодил</a><a class="btn ghost" href="/admin/logout" style="text-decoration:none">Выйти</a></div>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Организатор: Кино-Крокодил</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/kino.css">{% if theme == "newyear" %}<link rel="stylesheet" href="/static/newyear.css"><script src="/static/newyear.js" defer></script>{% endif %}
+</head><body><div class="admin">
+<div class="top"><div class="logo"><i>🎬</i><span>КИНО-<b>КРОКОДИЛ</b></span></div><div style="display:flex;gap:8px"><button class="btn ghost" id="mute"></button><a class="btn ghost" href="/admin/logout">Выйти</a></div></div>
+
+<div class="card" id="setup" style="max-width:640px;margin:auto"><h2>Новая игра</h2>
+  <div class="setrow setrow3">
+    <div><label for="rounds">Раундов</label><select id="rounds"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>40</option></select></div>
+    <div><label for="time">Секунд на раунд</label><select id="time"><option>45</option><option selected>60</option><option>90</option><option>120</option></select></div>
+    <div><label for="teams">Команды</label><select id="teams"><option value="0">Без команд</option><option value="2" selected>2 команды</option><option value="3">3 команды</option><option value="4">4 команды</option></select></div>
   </div>
-
-  <div class="grid">
-    <div>
-      <!-- создать комнату -->
-      <div class="card" id="createBox">
-        <h2>Новая игра</h2>
-        <div class="setrow">
-          <div><label>ВОПРОСОВ НА ИГРОКА</label>
-            <select id="count"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option value="{{ total_q }}">Все ({{ total_q }})</option></select></div>
-          <div><label>СЕКУНД НА ВОПРОС</label>
-            <select id="qtime"><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option></select></div>
-        </div>
-        <button class="btn main full" id="create">＋ Создать комнату</button>
-        <p class="muted small">Вопросы у каждого свои и в своём порядке, правильный ответ стоит в случайном месте. В банке {{ total_q }} вопросов.</p>
-      </div>
-
-      <!-- комната -->
-      <div class="card pinbox hidden" id="roomBox">
-        <div class="muted small">ЗАХОДИ НА САЙТ И ВВОДИ PIN</div>
-        <div class="url" id="url"></div>
-        <div class="pin mono" id="pin">-----</div>
-        <img id="qr" alt="QR-код">
-        <div class="muted small" id="settings" style="margin-top:8px"></div>
-        <div class="ctl">
-          <button class="btn main" id="start">▶ Начать баттл</button>
-          <button class="btn red" id="finish">■ Завершить игру</button>
-          <a class="btn ghost hidden" id="csv" style="text-decoration:none">⬇ Скачать результаты (CSV)</a>
-          <button class="btn ghost" id="copy">Скопировать ссылку</button>
-          <button class="btn ghost" id="close">Закрыть комнату</button>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="kpis">
-        <div><b id="kPlayers">0</b><span>ИГРОКОВ</span></div>
-        <div><b id="kOnline">0</b><span>ОНЛАЙН</span></div>
-        <div><b id="kDone">0</b><span>ФИНИШ</span></div>
-        <div><b id="kStatus" style="font-size:18px;line-height:34px">—</b><span>СТАТУС</span></div>
-      </div>
-      <div class="cols">
-        <div class="card lb">
-          <h2>🏆 Рейтинг</h2>
-          <div id="board"><p class="muted">Игроки появятся здесь.</p></div>
-        </div>
-        <div class="card feed big">
-          <h2>⚔ Битва</h2>
-          <div id="feed"><p class="muted">Здесь видно, кто кого ударил.</p></div>
-        </div>
-      </div>
-      <div class="card hidden" id="resBox" style="margin-top:16px">
-        <h2>Итоги</h2>
-        <div style="overflow-x:auto"><table class="res" id="res"></table></div>
-      </div>
-    </div>
-  </div>
+  <div class="lab">Что загадываем ({{ total }} названий)</div>
+  <div class="checks" id="cats"><label><input type="checkbox" value="Фильм" checked> 🎥 Фильмы</label><label><input type="checkbox" value="Сериал" checked> 📺 Сериалы</label><label><input type="checkbox" value="Мультфильм" checked> 🧸 Мультфильмы</label></div>
+  <div class="lab">Какие бывают раунды</div>
+  <div class="checks" id="modes">{% for k, m in modes.items() %}<label><input type="checkbox" value="{{ k }}" checked> {{ m[0] }} {{ m[1] }}</label>{% endfor %}</div>
+  <div class="lab">Добавки</div>
+  <div class="checks" id="opts"><label><input type="checkbox" value="double" checked> ✖️ Двойные очки</label><label><input type="checkbox" value="spy" checked> 🕵️ Шпион</label><label><input type="checkbox" value="bets" checked> 🎰 Ставки</label><label><input type="checkbox" value="vote" checked> 👏 Приз зрителей</label></div>
+  <button class="btn main full" id="create">Создать комнату</button>
 </div>
-<script src="/static/socket.io.min.js"></script>
-<script src="/static/admin.js?v=2"></script>
-</body>
-</html>
+
+<div class="grid hidden" id="main">
+  <div><div class="card pinbox"><div class="url" id="url"></div><div class="pin mono" id="pin"></div><img id="qr" alt="QR-код для входа">
+    <div class="ctl"><button class="btn main" id="start">Начать игру</button><button class="btn ghost" id="skip">Следующий раунд</button><button class="btn red" id="finish">Завершить игру</button><button class="btn main hidden" id="again">Сыграть ещё раз</button><button class="btn ghost" id="copy">Скопировать ссылку</button><button class="btn ghost" id="close">Закрыть комнату</button></div></div>
+    <div class="card gap feed"><h2>Ход игры</h2><div id="feed"></div></div></div>
+  <div><div class="card stage">
+      <div id="gLobby" class="c"><h1>Заходите<span>!</span></h1><p class="muted">Отсканируйте QR-код или откройте сайт и введите PIN</p><div class="chips" id="names" style="justify-content:center"></div><div class="teams gap" id="lobTeams"></div></div>
+      <div id="gRound" class="hidden"><div class="hud-row"><span class="place" id="rno"></span><div class="bigtimer" id="big"></div><span class="place" id="cat"></span></div>
+        <div class="who" id="who"></div><div id="mode"></div><div class="mask" id="mask"></div><div class="c muted" id="lets"></div><div class="word" id="answer"></div>
+        <canvas class="art" id="art" aria-label="Рисунок ведущего"></canvas><div class="eline" id="eline"></div>
+        <div class="chips" id="winners" style="justify-content:center"></div><div id="spyres"></div><div class="chat gap" id="chat"></div></div>
+      <div id="gVote" class="hidden c"><h1>Кто был смешнее<span>?</span></h1><p class="muted">Голосуйте на телефонах</p><div class="bigtimer" id="big2"></div><div class="chips" id="vc" style="justify-content:center"></div></div>
+      <div id="gFinal" class="hidden"><h1 class="c">Победители<span>!</span></h1><div class="teams" id="fteams"></div><div class="podium" id="podium"></div><h2>Звания</h2><div class="tt" id="titles"></div></div>
+    </div>
+    <div class="card gap lb"><h2>Рейтинг</h2><div class="teams" id="teamsNow"></div><div id="board"></div></div>
+    <div class="card gap hidden" id="galBox"><h2>Галерея рисунков</h2><div class="gal" id="gal"></div></div>
+    <div class="card gap hidden" id="histBox"><h2>Что загадывали</h2><div id="hist"></div></div></div>
+</div></div>
+<script src="/static/socket.io.min.js"></script><script src="/static/common.js"></script><script src="/static/admin.js"></script>
+</body></html>

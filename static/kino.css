@@ -1,0 +1,102 @@
+:root{--bg:#150c12;--p1:#22141d;--p2:#321f2b;--line:#4a2f3f;--mu:#b89fac;--lime:#ffcb3d;--vio:#ff7a59}
+body{background:radial-gradient(900px 500px at 85% -10%,#7a1f3b66,transparent),radial-gradient(700px 400px at -10% 110%,#6b4a0f44,transparent),var(--bg)}
+.hud{background:#150c12ee}
+a.btn{color:var(--tx);text-decoration:none}
+.wrap{padding-bottom:40px}
+.gap{margin-top:12px}.c{text-align:center}
+.wait{display:flex;align-items:center;gap:10px}
+.modebar{display:flex;align-items:center;gap:12px;text-align:left}
+.modebar .ic{font-size:36px;line-height:1}
+.modebar b{font-size:18px;display:block}
+.role{background:#4a1a4d;border-radius:12px;padding:10px 14px;font-weight:800;margin-top:10px;font-size:17px}
+.x2{display:inline-block;background:var(--lime);color:#111;font-weight:900;border-radius:8px;padding:2px 8px;font-size:14px;margin-left:6px}
+.word{font-size:32px;font-weight:900;line-height:1.12;color:var(--lime);margin:8px 0;overflow-wrap:break-word;text-align:center}
+.mask{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:12px 0 4px}
+.mask .w{display:flex;flex-wrap:wrap;gap:4px}
+.mask i{font-style:normal;width:23px;height:30px;border-radius:6px;background:var(--p2);border-bottom:3px solid var(--lime);display:grid;place-items:center;font-weight:900;font-size:16px}
+.mask i.p{background:none;border:0;width:auto}
+.opt{display:block;width:100%;padding:15px;margin-top:10px;border-radius:14px;background:var(--p2);border:2px solid var(--line);font-size:19px;font-weight:900}
+.opt small{display:block;color:var(--mu);font-size:12px;font-weight:700}
+.opt.on{border-color:var(--lime);background:#4a3a12}
+.opt:disabled:not(.on){opacity:.35}
+.bets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.bets.two{grid-template-columns:1fr 1fr}
+.pick{padding:13px 6px;border-radius:12px;background:var(--p2);border:2px solid var(--line);font-weight:800}
+.pick small{display:block;color:var(--mu);font-weight:700}
+.pick.on{border-color:var(--lime);background:#4a3a12}
+.pick:disabled{opacity:.35}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.guessrow{display:flex;gap:8px}
+.guessrow .field{min-width:0;flex:1}
+.guessrow .btn{margin-top:10px;font-size:22px;padding:0 22px}
+.gmsg{min-height:22px;margin-top:8px;font-weight:800;color:var(--red);text-align:center}
+.gmsg.ok{color:var(--grn);font-size:20px}
+.spy{border-color:var(--red);background:#4a1024}
+canvas.art{display:block;width:100%;aspect-ratio:4/3;background:#fff;border-radius:14px;touch-action:none}
+.tools{display:flex;gap:6px;margin-top:8px}
+.tools button{flex:1;height:40px;border-radius:10px;border:3px solid transparent;font-size:18px;background:var(--p2)}
+.tools button.on{border-color:var(--lime)}
+.eline{font-size:38px;line-height:1.25;text-align:center;min-height:52px;overflow-wrap:anywhere}
+.ekeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;max-height:300px;overflow:auto;margin-top:10px}
+.ekeys button{height:44px;font-size:25px;background:var(--p2);border-radius:10px}
+.chat{display:flex;flex-wrap:wrap;gap:6px}
+.chat span{background:var(--p2);border-radius:12px;padding:6px 10px;font-size:14px;animation:fi .25s;overflow-wrap:anywhere}
+.chat small{color:var(--mu)}
+.note{font-weight:800;padding:8px 12px;background:var(--p2);border-radius:10px;margin-top:6px}
+.tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tt div{background:var(--p2);border-radius:14px;padding:12px;text-align:center}
+.tt .ic{font-size:30px;display:block}.tt b{display:block;font-size:17px}.tt small{color:var(--mu)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.teams>*{background:var(--p2);border:2px solid transparent;border-radius:12px;padding:10px;text-align:center;font-weight:800}
+.teams .on{border-color:var(--lime)}
+.teams b{display:block;font-size:22px}
+.board .nm,.lb .nm{min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.checks label{background:var(--p2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.lab{font-size:12px;color:var(--mu);font-weight:800;margin-top:14px}
+.setrow3{grid-template-columns:1fr 1fr 1fr}
+.stage{min-height:300px}
+.stage .word{font-size:52px}.stage .who{font-size:36px;font-weight:900;text-align:center}
+.stage .mask i{width:40px;height:50px;font-size:26px}
+.stage .modebar{justify-content:center}
+.stage .modebar .ic{font-size:54px}.stage .modebar b{font-size:24px}
+.stage canvas.art{max-width:660px;margin:12px auto}
+.stage .eline{font-size:64px}
+.bigtimer{font-size:70px;font-weight:900;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.bigtimer.warn{color:var(--red)}
+.lb .row{grid-template-columns:34px 1fr 70px 28px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:90;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+.teams>*{overflow-wrap:anywhere}#nameForm .field{font-size:16px;padding:12px}
+.teams .lead{border-color:var(--lime)}
+.teams small{display:block;color:var(--mu);font-size:12px}.teams .lead>small:first-of-type{color:var(--lime)}
+.teams .who2{margin-top:6px;font-weight:600;line-height:1.35}
+/* ---------- адаптация ---------- */
+.grid>*,.pinbox,.stage{min-width:0}
+.podium{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
+.pinbox img{max-width:100%;height:auto;aspect-ratio:1}
+/* проектор и ноутбук: рисунок целиком помещается по высоте */
+@media(min-width:901px){.stage canvas.art{max-width:clamp(320px,calc((100vh - 400px)*1.333),900px)}}
+@media(min-width:901px) and (max-height:900px){
+  body:has(#gRound:not(.hidden)) #nyLights{display:none}
+  .admin{padding-top:10px}.top{margin-bottom:8px}.top .btn{padding:8px 14px}
+  .stage .bigtimer{font-size:54px}.stage .who{font-size:28px}.stage .modebar .ic{font-size:38px}.stage .modebar b{font-size:20px}
+  .stage .mask{margin:8px 0 2px}.stage .mask i{width:34px;height:40px;font-size:22px}
+}
+/* телефон организатора: во время раунда сначала игра, потом кнопки */
+@media(max-width:900px){
+  .grid:has(#gRound:not(.hidden))>:last-child{order:-1}
+  .stage .word{font-size:34px}.stage .who{font-size:26px}.stage .mask i{width:26px;height:34px;font-size:17px}
+}
+/* телефон игрока: меньше шапки, больше места рисунку и ответу */
+@media(max-width:600px){
+  body:has(#sGame:not(.hidden)) #nyLights{display:none}
+  .wrap:has(#sGame:not(.hidden))>.hud-row .btn{padding:6px 12px}
+  .wrap #mode .modebar .ic{font-size:28px}.wrap #mode .modebar b{font-size:16px}.wrap #mode .modebar .muted{font-size:13px}
+  .wrap #mode{padding:12px 14px}.wrap #bMask,.wrap #bWord,.wrap #bGuess{padding:10px 14px}
+  .wrap .mask{margin:6px 0 2px}.wrap #guessForm .field,.wrap #guessForm .btn{margin-top:0}
+}
+@media(max-width:360px){.board .row{gap:6px}.hud .score{font-size:22px}.place{font-size:12px}}
+@media(max-width:600px){.stage .bigtimer{font-size:46px}.stage .hud-row{gap:6px}.stage .place{font-size:12px;padding:5px 8px}.stage h1{font-size:34px}.stage .modebar .ic{font-size:38px}.stage .modebar b{font-size:19px}}
